@@ -3,28 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convertor Extrase Bancare | ACS Soft</title>
   <meta name="description"
-        content="Importați extrasele bancare din BCR, Banca Transilvania, CEC Bank și Raiffeisen direct în SAGA C.3.0.">
+        content="Extrase PDF de la BCR, Banca Transilvania, CEC Bank și Raiffeisen, convertite în Excel sau CSV pentru importul în SAGA C.3.0. Testați 30 de zile gratuit.">
+  <link rel="canonical" href="https://acs-soft.github.io/convertor-extrase-site/">
 
   <!-- Open Graph for WhatsApp/social sharing -->
-  <meta property="og:title"
-        content="Convertor Extrase Bancare">
+  <meta property="og:site_name" content="Convertor Extrase Bancare">
+  <meta property="og:title" content="Convertor Extrase Bancare: extrase PDF în SAGA C.3.0">
   <meta property="og:description"
-        content="Transformați extrasele PDF în fișiere Excel pentru SAGA">
-  <meta property="og:type"
-        content="website">
-  <meta property="og:url"
-        content="https://acs-soft.github.io/convertor-extrase-site/">
+        content="BCR, Banca Transilvania, CEC Bank și Raiffeisen, în Excel sau CSV pentru SAGA C.3.0. Fiecare extras verificat cu soldurile din PDF. 30 de zile gratuit.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:url" content="https://acs-soft.github.io/convertor-extrase-site/">
+  <!-- images/og-image.png is built by tools/make_og_image.py; re-run it when the screenshots change. -->
+  <meta property="og:image" content="https://acs-soft.github.io/convertor-extrase-site/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Convertor Extrase Bancare: extrase PDF în Excel sau CSV pentru SAGA C.3.0">
 
-  <title>Convertor Extrase Bancare</title>
+  <!-- Twitter / X card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Convertor Extrase Bancare: extrase PDF în SAGA C.3.0">
+  <meta name="twitter:description"
+        content="BCR, Banca Transilvania, CEC Bank și Raiffeisen, în Excel sau CSV pentru SAGA C.3.0. Fiecare extras verificat cu soldurile din PDF. 30 de zile gratuit.">
+  <meta name="twitter:image" content="https://acs-soft.github.io/convertor-extrase-site/images/og-image.png">
+
+  <!-- Favicon: yellow document with a download arrow (tools/make_favicons.py) -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="favicon.ico">
+  <script src="site.js" defer></script>
 </head>
 <body>
+
+  <!-- ======== TRIAL STRIP ======== -->
+  <!-- The address is written out as well as linked: a mailto link does nothing on a PC without a mail program. -->
+  <div class="trial-strip" role="note">
+    A expirat perioada de probă și nu ați reușit să testați aplicația? Scrieți-ne la
+    <a href="mailto:contact@bulkreporter.ro?subject=Prelungirea%20perioadei%20de%20prob%C4%83">contact@bulkreporter.ro</a>
+    și o prelungim.
+  </div>
 
   <!-- ======== NAVIGATION ======== -->
   <nav>
@@ -32,6 +58,7 @@
       <a href="#" class="logo">Convertor Extrase <span>Bancare</span></a>
       <div class="nav-links">
         <a href="#cum-functioneaza" class="nav-link">Cum funcționează</a>
+        <a href="#functionalitati" class="nav-link">Funcționalități</a>
         <a href="#instalare" class="nav-link">Instalare</a>
         <a href="#pret" class="nav-link">Preț</a>
         <a href="https://github.com/acs-soft/convertor-extrase-site/releases/latest/download/ConvertorExtrase-Setup.exe"
@@ -45,23 +72,24 @@
     <div class="container">
       <div class="hero-content">
         <div class="hero-badge">Software pentru contabili</div>
-        <h1>Transformați extrasele PDF în fișiere <em>Excel</em> pentru SAGA</h1>
-        <p class="hero-desc">Importați extrasele bancare din BCR, Banca Transilvania, CEC Bank și Raiffeisen direct în SAGA C.3.0 &mdash; simplu, rapid și fără erori.</p>
+        <h1>Transformați extrasele PDF în fișiere <em>Excel sau CSV</em> pentru SAGA</h1>
+        <p class="hero-desc">Importați extrasele bancare din BCR, Banca Transilvania, CEC Bank și Raiffeisen în SAGA C.3.0 &mdash; simplu, rapid, cu soldul verificat la fiecare extras.</p>
         <div class="hero-actions">
           <a href="https://github.com/acs-soft/convertor-extrase-site/releases/latest/download/ConvertorExtrase-Setup.exe" class="btn-primary">
-            <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M8 12L3 7h3V1h4v6h3L8 12z"/><path d="M14 14H2v-2H0v4h16v-4h-2v2z"/></svg>
+            <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 12L3 7h3V1h4v6h3L8 12z"/><path d="M14 14H2v-2H0v4h16v-4h-2v2z"/></svg>
             Descarcă gratuit
           </a>
-          <span class="hero-sub">Versiune 2.6.0 &middot; 30 de zile gratuit &middot; ~47 MB</span>
+          <span class="hero-sub">Versiune 2.6.0 &middot; Windows 10/11 &middot; 30 de zile gratuit &middot; ~47 MB</span>
         </div>
       </div>
       <div class="hero-visual">
-        <img src="images/screenshot-1.webp"
-             alt="Fereastra principală a aplicației Convertor Extrase Bancare"
-             class="hero-screenshot"
-             loading="lazy"
-             width="600"
-             height="400">
+        <a href="images/screenshot-3.webp" class="shot-link" data-lightbox="2" aria-label="Măriți imaginea: rezultatele conversiei">
+          <img src="images/screenshot-3.webp"
+               alt="Rezultatele conversiei: fișierele procesate și tranzacțiile extrasului selectat"
+               class="hero-screenshot"
+               width="1200"
+               height="871">
+        </a>
       </div>
     </div>
   </section>
@@ -78,17 +106,17 @@
         <div class="step-block">
           <div class="step-number">01</div>
           <div class="step-title">Încărcați extrasele PDF</div>
-          <p class="step-desc">Trageți fișierele PDF din BCR, Banca Transilvania, CEC Bank sau Raiffeisen direct în aplicație.</p>
+          <p class="step-desc">Trageți fișierele PDF din BCR, Banca Transilvania, CEC Bank sau Raiffeisen direct în aplicație, oricâte deodată.</p>
         </div>
         <div class="step-block">
           <div class="step-number">02</div>
           <div class="step-title">Conversia automată</div>
-          <p class="step-desc">Aplicația detectează banca, extrage tranzacțiile și generează fișierele Excel în formatul SAGA C.3.0.</p>
+          <p class="step-desc">Aplicația detectează banca, extrage tranzacțiile, verifică soldurile și generează fișierele Excel sau CSV în formatul SAGA C.3.0.</p>
         </div>
         <div class="step-block">
           <div class="step-number">03</div>
           <div class="step-title">Importați în SAGA</div>
-          <p class="step-desc">Deschideți fișierele Excel generate și importați-le direct în SAGA &mdash; fără ajustări manuale.</p>
+          <p class="step-desc">Importați fișierele generate direct în SAGA &mdash; fără ajustări manuale.</p>
         </div>
       </div>
     </div>
@@ -101,29 +129,72 @@
       <h2 class="section-heading">Simplu și eficient</h2>
       <hr class="section-rule">
       <div class="screenshot-grid">
-        <div class="screenshot-card">
+        <a href="images/screenshot-1.webp" class="screenshot-card shot-link" data-lightbox="0" data-caption="Încărcare fișiere">
           <img src="images/screenshot-1.webp"
                alt="Fereastra principală a aplicației Convertor Extrase Bancare"
                loading="lazy"
-               width="600"
-               height="400">
-          <div class="screenshot-label">Încărcare fișiere</div>
-        </div>
-        <div class="screenshot-card">
+               width="1200"
+               height="871">
+          <span class="screenshot-label">Încărcare fișiere</span>
+        </a>
+        <a href="images/screenshot-2.webp" class="screenshot-card shot-link" data-lightbox="1" data-caption="Conversie automată">
           <img src="images/screenshot-2.webp"
                alt="Procesarea extraselor bancare în Convertor Extrase Bancare"
                loading="lazy"
-               width="600"
-               height="400">
-          <div class="screenshot-label">Conversie automată</div>
-        </div>
-        <div class="screenshot-card">
+               width="1200"
+               height="871">
+          <span class="screenshot-label">Conversie automată</span>
+        </a>
+        <a href="images/screenshot-3.webp" class="screenshot-card shot-link" data-lightbox="2" data-caption="Rezultate și tranzacții">
           <img src="images/screenshot-3.webp"
-               alt="Rezultatele conversiei în format Excel pentru SAGA"
+               alt="Rezultatele pe fișier și tranzacțiile extrasului selectat, gata de import în SAGA"
                loading="lazy"
-               width="600"
-               height="400">
-          <div class="screenshot-label">Export Excel</div>
+               width="1200"
+               height="871">
+          <span class="screenshot-label">Rezultate și tranzacții</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== FEATURES ======== -->
+  <section class="features" id="functionalitati">
+    <div class="container-narrow" style="margin-bottom: 2rem;">
+      <span class="section-label">Ce primiți</span>
+      <h2 class="section-heading">Funcționalități</h2>
+      <hr class="section-rule">
+    </div>
+    <div class="container">
+      <div class="features-grid">
+        <div class="step-block feature">
+          <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9.5"/></svg>
+          <div class="step-title">Sold verificat la fiecare extras</div>
+          <p class="step-desc">Înainte să scrie fișierul, aplicația compară soldul inițial, soldul final și totalurile cu cele tipărite de bancă în PDF. Un extras care nu se închide este marcat cu roșu, iar fișierul lui nu se scrie.</p>
+        </div>
+        <div class="step-block feature">
+          <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9.5h18M3 14.5h18M9 4v16"/></svg>
+          <div class="step-title">Excel sau CSV pentru SAGA</div>
+          <p class="step-desc">Alegeți în Setări, la &bdquo;Format fișier&rdquo;: Excel (.xlsx) sau CSV. Fișierul CSV se importă în SAGA și pe calculatoarele pe care nu este instalat Microsoft Excel.</p>
+        </div>
+        <div class="step-block feature">
+          <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h8l4 4v11H9z"/><path d="M17 3v4h4"/><path d="M6 6v15h11"/><path d="M3 9v15"/></svg>
+          <div class="step-title">Mai multe extrase deodată</div>
+          <p class="step-desc">Trageți în fereastră toate extrasele lunii, de la bănci diferite. Aplicația recunoaște banca fiecărui PDF și le convertește pe toate într-o singură operațiune.</p>
+        </div>
+        <div class="step-block feature">
+          <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/><rect x="9.5" y="8.5" width="5" height="4" rx="0.5"/><path d="M10.5 8.5V7.5a1.5 1.5 0 0 1 3 0v1"/></svg>
+          <div class="step-title">Datele rămân la dumneavoastră</div>
+          <p class="step-desc">Conversia funcționează fără internet. Extrasele se procesează pe calculatorul dumneavoastră și nu se încarcă nicăieri.</p>
+        </div>
+        <div class="step-block feature">
+          <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg>
+          <div class="step-title">Semnat digital</div>
+          <p class="step-desc">Kitul de instalare este semnat digital (Authenticode) de ACS SOFT CONSULT SRL. Windows afișează numele firmei la &bdquo;Editor&rdquo;, așa că știți de unde provine fișierul.</p>
+        </div>
+        <div class="step-block feature">
+          <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/><path d="M8 8.5h8M8 12h5"/></svg>
+          <div class="step-title">Interfață în română</div>
+          <p class="step-desc">Toate ecranele, mesajele și rezultatele verificărilor sunt în limba română.</p>
         </div>
       </div>
     </div>
@@ -157,18 +228,19 @@
         <div class="install-step">
           <div class="install-number">01</div>
           <div class="install-title">Descărcați installerul</div>
-          <p class="install-desc">Apăsați butonul &bdquo;Descarcă gratuit&rdquo; de pe această pagină. Fișierul ConvertorExtrase-Setup.exe se va salva în folderul Downloads.</p>
+          <p class="install-desc">Apăsați butonul &bdquo;Descarcă gratuit&rdquo; de pe această pagină. Fișierul ConvertorExtrase-Setup.exe se salvează în folderul Descărcări (Downloads). Dacă browserul îl oprește, alegeți <strong>Păstrare</strong> (Keep).</p>
         </div>
         <div class="install-step">
           <div class="install-number">02</div>
-          <div class="install-title">Deblocați fișierul</div>
-          <p class="install-desc">Click dreapta pe fișierul descărcat &rarr; Proprietăți (Properties). La secțiunea &bdquo;Security&rdquo; din partea de jos, bifați &bdquo;Unblock&rdquo; &rarr; OK.</p>
-          <p class="install-note">Windows blochează automat fișierele descărcate din internet. Acest pas este necesar o singură dată.</p>
+          <div class="install-title">Dacă apare avertismentul Windows</div>
+          <p class="install-desc">La &bdquo;Windows v-a protejat computerul&rdquo;, apăsați <strong>Mai multe informații</strong>, verificați că la Editor scrie <strong>ACS SOFT CONSULT SRL</strong>, apoi apăsați <strong>Executați oricum</strong>.</p>
+          <p class="install-note">Installerul este semnat digital. Windows avertizează la aplicațiile noi până când le recunoaște; avertismentul nu înseamnă că fișierul are o problemă.</p>
         </div>
         <div class="install-step">
           <div class="install-number">03</div>
           <div class="install-title">Rulați installerul</div>
-          <p class="install-desc">Dublu-click pe fișier și urmați pașii din wizard. Aplicația se instalează în câteva secunde și este gata de utilizare.</p>
+          <p class="install-desc">Urmați pașii din wizard. Aplicația se instalează în câteva secunde, iar perioada de probă (30 de zile sau 100 de documente) începe fără card bancar.</p>
+          <p class="install-note">Dacă dublu-click pe fișier nu face nimic: click dreapta &rarr; Proprietăți &rarr; bifați <strong>Deblocare</strong> (Unblock) &rarr; OK, apoi rulați-l din nou.</p>
         </div>
       </div>
     </div>
@@ -185,20 +257,69 @@
           <p class="pricing-tagline">Un singur abonament. Toate băncile incluse. Actualizări gratuite pe toată durata licenței.</p>
           <p class="pricing-note">Descărcați aplicația și testați gratuit timp de 30 de zile (sau 100 de documente), fără obligații. Dacă vă este utilă, achiziționați licența anuală.</p>
         </div>
-        <div class="price-card">
-          <div class="price-card-inner">
-            <div class="price-label">Licența anuală</div>
-            <div class="price-amount">599 lei <span>/ an</span></div>
-            <div class="price-trial">30 de zile gratuit</div>
-            <ul class="price-features">
-              <li>Toate cele 4 bănci incluse</li>
-              <li>Actualizări gratuite pe durata licenței</li>
-              <li>Export Excel compatibil SAGA C.3.0</li>
-              <li>Suport tehnic prin email</li>
+        <div class="pricing-side">
+          <div class="price-card">
+            <div class="price-card-inner">
+              <div class="price-label">Licența anuală</div>
+              <div class="price-amount">599 lei <span>/ an</span></div>
+              <div class="price-trial">30 de zile gratuit, fără card bancar</div>
+              <ul class="price-features">
+                <li>Toate cele 4 bănci incluse</li>
+                <li>Licență pe calculator, firme nelimitate</li>
+                <li>Stații suplimentare: 499 lei / an</li>
+                <li>Actualizări gratuite pe durata licenței</li>
+                <li>Export Excel sau CSV compatibil SAGA C.3.0</li>
+                <li>Suport tehnic prin email</li>
+              </ul>
+              <a href="https://github.com/acs-soft/convertor-extrase-site/releases/latest/download/ConvertorExtrase-Setup.exe" class="btn-cta-card">Descarcă și testează gratuit</a>
+            </div>
+          </div>
+          <div class="pricing-commit">
+            <div class="pricing-commit-title">Fără angajament</div>
+            <ul>
+              <li>Perioada de probă are funcționalitate completă</li>
+              <li>Nu vă cerem cardul bancar</li>
+              <li>Licența nu se reînnoiește automat</li>
+              <li>Fără costuri ascunse</li>
             </ul>
-            <a href="https://github.com/acs-soft/convertor-extrase-site/releases/latest/download/ConvertorExtrase-Setup.exe" class="btn-cta-card">Descarcă și testează gratuit</a>
+            <p class="pricing-contact">Aveți întrebări? Scrieți-ne la <a href="mailto:contact@bulkreporter.ro">contact@bulkreporter.ro</a></p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== LICENSING FAQ ======== -->
+  <section class="faq" id="licentiere">
+    <div class="container-narrow">
+      <span class="section-label">Licențiere</span>
+      <h2 class="section-heading">Întrebări despre licențiere</h2>
+      <hr class="section-rule">
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Licența este pe firmă sau pe calculator?</summary>
+          <div class="faq-answer">
+            <p>Pe calculator. Pe un calculator licențiat convertiți extrase pentru oricâte firme, fără limită de extrase.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Folosim SAGA în rețea, pe un server. Avem nevoie de licență și pe server?</summary>
+          <div class="faq-answer">
+            <p>Nu. Licența este necesară doar pe calculatorul pe care rulează Convertor Extrase, adică acolo unde se convertesc PDF-urile. Serverul pe care rulează SAGA nu are nevoie de licență.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Avem mai multe stații de lucru. Cât costă?</summary>
+          <div class="faq-answer">
+            <p>Primul calculator costă 599 lei / an, iar fiecare stație de lucru suplimentară 499 lei / an. De exemplu, pentru 3 stații plătiți 1.597 lei / an în loc de 1.797 lei / an.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Schimb calculatorul sau reinstalez Windows. Ce se întâmplă cu licența?</summary>
+          <div class="faq-answer">
+            <p>Cheia veche nu mai funcționează, dar primiți gratuit o cheie nouă pentru perioada rămasă, în cel mult 3 zile lucrătoare. Scrieți-ne la <a href="mailto:contact@bulkreporter.ro">contact@bulkreporter.ro</a> și includeți noul Machine ID, pe care aplicația îl afișează în ecranele de licență.</p>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -209,19 +330,36 @@
       <h2>Transformați extrasele PDF în fișiere SAGA</h2>
       <p class="final-cta-sub">Economisiți timp. Eliminați erorile de introducere manuală.</p>
       <a href="https://github.com/acs-soft/convertor-extrase-site/releases/latest/download/ConvertorExtrase-Setup.exe" class="btn-final">
-        <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M8 12L3 7h3V1h4v6h3L8 12z"/><path d="M14 14H2v-2H0v4h16v-4h-2v2z"/></svg>
+        <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 12L3 7h3V1h4v6h3L8 12z"/><path d="M14 14H2v-2H0v4h16v-4h-2v2z"/></svg>
         Descarcă gratuit
       </a>
-      <div class="final-sub">Versiune 2.6.0 &middot; 30 de zile gratuit &middot; ~47 MB</div>
+      <div class="final-sub">Versiune 2.6.0 &middot; Windows 10/11 &middot; 30 de zile gratuit &middot; ~47 MB</div>
     </div>
   </section>
 
   <!-- ======== FOOTER ======== -->
   <footer>
-    <div class="container">
-      <span class="footer-brand">ACS Soft &copy; 2026</span>
+    <div class="container footer-top">
+      <div class="footer-left">
+        <span class="footer-brand">ACS SOFT CONSULT SRL &copy; 2026</span>
+        <a href="mailto:contact@bulkreporter.ro">contact@bulkreporter.ro</a>
+        <a href="tel:+40744827687">+40 744 827 687</a>
+      </div>
       <div class="footer-links">
+        <a href="https://bulkreporter.ro/">Bulk Reporter: rapoarte bulk din SAGA</a>
+        <a href="termeni.html#date">Confidențialitate</a>
         <a href="termeni.html">Termeni și condiții</a>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-legal">
+        <span>CUI 50227116</span>
+        <span>Nr. Reg. Com. J2024011763404</span>
+        <span>Sediul social: Str. Sg. Constantin Moise nr. 5D, bl. 2, sc. 2, ap. B5, sector 6, București</span>
+      </div>
+      <div class="footer-disclaimer">
+        <p>Convertor Extrase Bancare este un produs independent, dezvoltat de ACS SOFT CONSULT SRL. Nu suntem afiliați, asociați, autorizați sau sponsorizați de SAGA Software SRL și nu avem nicio legătură comercială cu aceasta.</p>
+        <p>SAGA este marcă înregistrată a SAGA Software SRL. Denumirea este folosită aici exclusiv în scop descriptiv, pentru a indica programul cu care aplicația este compatibilă.</p>
       </div>
     </div>
   </footer>

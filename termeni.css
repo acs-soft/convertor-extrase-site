@@ -3,7 +3,12 @@
    ============================================================ */
 
 .legal {
-  padding: 8rem 0 4rem;
+  padding: calc(8rem - 56px) 0 4rem;
+}
+
+/* In-page links (e.g. termeni.html#date) land below the sticky nav. */
+.legal h2[id] {
+  scroll-margin-top: 72px;
 }
 
 .legal h1 {
@@ -131,7 +136,7 @@
 
 @media (max-width: 768px) {
   .legal {
-    padding: 6rem 0 3rem;
+    padding: calc(6rem - 56px) 0 3rem;
   }
 
   .legal h1 {
@@ -145,7 +150,7 @@
 
 @media (max-width: 480px) {
   .legal {
-    padding: 5rem 0 2rem;
+    padding: calc(5rem - 50px) 0 2rem;
   }
 
   .legal h1 {
