@@ -518,19 +518,28 @@ section {
   margin-bottom: 0;
 }
 
+/* Four equal slots, each logo centred in its own: the logos differ a lot in width (CEC Bank is
+   six times the BT shield), so equal gaps between them made the row look off-centre. */
 .banks-strip {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  justify-items: center;
   align-items: center;
-  gap: 2.5rem;
-  flex-wrap: wrap;
+  gap: 2rem;
+  max-width: 960px;
+  margin: 0 auto;
 }
 
 .bank-logo {
   height: 56px;
+  max-width: 190px;
   width: auto;
   object-fit: contain;
   vertical-align: middle;
+}
+
+.bank-logo[alt="Banca Transilvania"] {
+  height: 64px;
 }
 
 /* ============================================================
@@ -1672,6 +1681,10 @@ button:focus-visible {
     gap: 1.5rem;
   }
 
+  .bank-logo {
+    max-width: 160px;
+  }
+
   .hero {
     padding: calc(5.5rem - 56px) 0 3rem;
   }
@@ -1761,11 +1774,16 @@ button:focus-visible {
   }
 
   .banks-strip {
-    gap: 1rem 1.5rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 1rem;
   }
 
   .bank-logo {
     height: 40px;
+  }
+
+  .bank-logo[alt="Banca Transilvania"] {
+    height: 46px;
   }
 
   nav .container {
