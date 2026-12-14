@@ -542,6 +542,12 @@ section {
   height: 64px;
 }
 
+/* Optical alignment: the BCR symbol's dot rises above the letters, so the box is centred but the
+   word "BCR" reads low; lift it by a share of its own height (works at every logo size). */
+.bank-logo[alt="BCR"] {
+  transform: translateY(-11%);
+}
+
 /* ============================================================
    INSTALLATION — Setup instructions
    ============================================================ */
